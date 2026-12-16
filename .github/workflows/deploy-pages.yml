@@ -3,6 +3,7 @@ name: Deploy SIBĀQ recreation to GitHub Pages
 on:
   push:
     branches:
+      - main
       - feat/sibaq-homepage-recreation
   workflow_dispatch:
 
@@ -16,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -23,12 +27,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm install
       - name: Build website
         run: npm run build
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
