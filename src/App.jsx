@@ -93,8 +93,8 @@ const MOBILE_LAYERS = [
   ["bubble-3", 30, 3270, 165, 165, "bubble-3-DysyKqYL.webp", "float"],
   ["lilypads", -20, 3660, 430, 260, "lilypads-BmmKS666.webp", "wave"],
   ["sand", -8, 3885, 410, 150, "sand-DWEr0zjL.webp"],
-  ["footer-your", 30, 4165, 98, 82, "word-your-UB96w87g.webp", "sway"],
-  ["footer-logo", 135, 4165, 220, 120, "footer-logo-DEGXzK5L.webp"],
+  ["footer-your", 30, 4130, 98, 82, "word-your-UB96w87g.webp", "sway"],
+  ["footer-logo", 135, 4130, 220, 120, "footer-logo-DEGXzK5L.webp"],
 ];
 
 const DESKTOP_STATS = [
