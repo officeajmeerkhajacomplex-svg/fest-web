@@ -104,6 +104,23 @@ const DESKTOP_STATS = [
   { value: "520+", label: "Programs", x: 1167.9, y: 3036, size: 96, rock: "rock-2", width: 360 },
 ];
 
+const MOTION = {
+  clouds: { duration: 20, amp: 16 }, "cloud-a": { duration: 20, amp: 14 }, "cloud-b": { duration: 24, amp: 12 },
+  "trees-far": { duration: 22, amp: 8 }, hand: { duration: 5, amp: 1.8 }, rider: { duration: 4.6, amp: 8 },
+  camel: { duration: 6, amp: 0.006 }, sun: { duration: 7, amp: 0.012 }, puddle: { duration: 5, amp: 4 },
+  "light-rays": { duration: 7, amp: 0.25 }, "fish-small": { duration: 14, amp: 40 }, goldfish: { duration: 18, amp: 60 },
+  lilypads: { duration: 4.2, amp: 3.2 }, moon: { duration: 40, amp: 90 }, saturn: { duration: 70, amp: 80 },
+  "gem-1": { duration: 22, amp: 24 }, "gem-2": { duration: 26, amp: 22 }, "hand-green": { duration: 5, amp: 3 },
+  "eye-1": { duration: 5.4, amp: 0.1 }, "eye-2": { duration: 6.5, amp: 0.1 },
+  "grass-1": { duration: 5, amp: 1.5 }, "grass-2": { duration: 6, amp: 1.5 }, "grass-3": { duration: 5.5, amp: 1.5 },
+  "star-1": { duration: 2.2, amp: 0.25 }, "star-2": { duration: 2.8, amp: 0.25 },
+  "star-3": { duration: 2.4, amp: 0.25 }, "star-4": { duration: 2.4, amp: 0.25 }, "star-5": { duration: 2.4, amp: 0.25 },
+  "bubble-1": { duration: 6.5, amp: 8 }, "bubble-2": { duration: 7.5, amp: 8 },
+  "bubble-3": { duration: 8.5, amp: 8 }, "bubble-4": { duration: 9.5, amp: 8 },
+  "rock-1": { duration: 6, amp: 0.01 }, "rock-2": { duration: 6, amp: 0.01 },
+  "rock-3": { duration: 6, amp: 0.01 }, "rock-4": { duration: 6, amp: 0.01 },
+};
+
 const MOBILE_STATS = [
   { value: "40+", label: "Institutions", x: 237, y: 1658, size: 52, align: "center" },
   { value: "5k+", label: "Candidates", x: 114, y: 1827, size: 49, align: "center" },
@@ -127,6 +144,7 @@ const MOBILE_COUNT = [
 
 function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile = false }) {
   const [id, x, y, w, h, filename, loop, matrix] = layer;
+  const motion = MOTION[id] || { duration: 6, amp: 8 };
   let left = x;
   let top = y;
   if (matrix) {
@@ -140,6 +158,8 @@ function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile =
     width: (w / artboardWidth) * 100 + "%",
     height: (h / artboardHeight) * 100 + "%",
     zIndex: index + 1,
+    "--duration": `${motion.duration}s`,
+    "--amp": motion.amp,
     ...(matrix ? { transform: `matrix(${matrix[0]},${matrix[1]},${matrix[2]},${matrix[3]},0,0)`, transformOrigin: "0 0" } : {}),
   };
   return (
@@ -322,15 +342,18 @@ export default function App() {
   useEffect(() => {
     const root = document.querySelector(".site");
     if (!root || !("IntersectionObserver" in window)) return;
-    const targets = root.querySelectorAll("[data-reveal]");
+    const targets = root.querySelectorAll(".scene-layer[data-loop]:not([data-loop='']), .scene-layer[data-reveal]");
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        const layer = entry.target;
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          layer.classList.add("is-live", "is-visible");
+          if (layer.hasAttribute("data-reveal")) observer.unobserve(layer);
+        } else {
+          layer.classList.remove("is-live");
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.06, rootMargin: "0px 0px 8% 0px" });
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
