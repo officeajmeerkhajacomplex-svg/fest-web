@@ -276,7 +276,7 @@ button { cursor: pointer; }
     position: absolute; z-index: 70; left: 28%; top: 89.2%; width: 46.5%; height: 10.5%;
   }
   .mobile-footer { position: relative; display: block; width: 100%; height: 100%; }
-  .mobile-footer address { position: absolute; left: 0; top: 2%; font-size: clamp(10px, 2.7vw, 12px); line-height: 1.25; }
+  .mobile-footer address { position: absolute; left: 0; top: 26%; font-size: clamp(10px, 2.7vw, 12px); line-height: 1.25; }
   .mobile-footer .copyright { position: absolute; left: 0; top: 43%; margin: 0; font-size: clamp(9px, 2.2vw, 10px); white-space: nowrap; }
   .mobile-footer .footer-social { position: absolute; left: 0; top: 52%; width: 100%; justify-content: center; gap: 7px; }
   .mobile-footer .footer-social a { width: 39px; font-size: 18px; }
