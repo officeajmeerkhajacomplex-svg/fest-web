@@ -1,20 +1,23 @@
-# SIBĀQ 2026 homepage recreation
+# Feliz-Dia 2K26 — Ajmeer Khaja Educational Complex
 
-A responsive React/Vite recreation of the SIBĀQ 2026 illustrated homepage, based on the original public desktop scene assets and the desktop/mobile screenshots supplied for this project.
+Official fest landing-page recreation for **Feliz-Dia**, the intra-campus fest of **Ajmeer Khaja Educational Complex (AKEC)**.
 
-## Run locally
+**Theme:** Propagating Potentials.
 
-Requires Node.js 20+.
+## Local development
+
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 npm run assets:download
+npm run assets:vectors
 npm run dev
 ```
 
-Open the local Vite URL printed in the terminal.
+Vite prints the local address in the terminal.
 
-For a production build:
+## Build and preview
 
 ```bash
 npm run build
@@ -23,24 +26,29 @@ npm run preview
 
 ## Publishing
 
-The GitHub Actions workflow downloads the original public image assets, copies the typefaces into Vite's build graph, extracts the original desktop SVG vectors from the published scene module, and deploys the result to GitHub Pages. The Vite base path is configured for `/fest-web/`.
+GitHub Actions downloads the complete illustration library referenced by the original SIBĀQ scene (the old files are intentionally retained), includes the user-provided AKEC/Feliz-Dia logo assets, and publishes the site to GitHub Pages.
 
-## Current recreation work
+The Pages build runs on `main` and `feat/akec-feliz-dia-official-site`. The Vite base path is `/fest-web/`.
 
-- Original desktop scene coordinates (1512 × 5376) are used for the illustrated layers.
-- Original vector paths restore the brand wordmark, theme paragraph, hanging ropes, scene gradients, underwater path and matching statistics.
-- A separate portrait artboard is used for mobile instead of simply shrinking the desktop layout.
-- The rider, rope lines, camel, clouds, underwater fish, bubbles, lily pads, grass, rocks and decorative details have motion effects.
-- The original Azurio and Baby Doll font files are downloaded during the Pages build when the source URLs are available.
+## Recovered mobile layout
 
-## Known gaps
+The mobile scene was recovered from the supplied Chrome HAR file. Its original artboard is **402 × 4720** and uses its own image coordinates and mobile-specific artwork, rather than scaling the desktop canvas. The mobile scene includes its original clouds, rider, camel, rocks, water, fish, bubbles, lily pads and footer illustration.
 
-- The original mobile scene JavaScript was not part of the supplied desktop HAR. The mobile artboard is currently reconstructed from the mobile screenshot and captured responsive configuration; a mobile-mode HAR is still needed to match its exact coordinates and animations.
-- The original theme-song audio was not present in the desktop capture. Capture a mobile-mode HAR while pressing the play control to identify the track and its request.
-- The newsletter UI is present, but its private/authorised subscription endpoint is not connected.
-- Downloads, Updates, Gallery, Results and Candidate pages remain follow-up work.
-- This is an improving recreation, not yet a pixel-perfect port of the original implementation.
+## Current page content
 
-## Asset rights
+- Feliz-Dia 2K26 lockup and “Propagating Potentials” theme.
+- Ajmeer Khaja Educational Complex identity.
+- Official website and fest-management portal links.
+- Address: Ajmeer Nagar, Pallur, Desamangalam, Thrissur 679532, Kerala, India.
+- Phone: +91 96059 77090.
+- Email: office.ajmeerkhajacomplex@gmail.com.
+- YouTube discovery link for Khaja Hazrath. No Instagram account is linked until an official handle is confirmed.
 
-The images, logos, fonts and any audio originate from the live SIBĀQ website. Public accessibility does not itself grant redistribution rights. Confirm you are authorised to republish those materials before using the public deployment outside your permitted scope.
+## Follow-up integrations
+
+The fest portal remains the source for programme management and registrations. This landing page links to it; it does not duplicate the management app or invent a new event-registration backend. Add the actual Instagram URL, social handles, fest schedule and programme details when those official details are ready.
+
+## Asset preservation
+
+All existing SIBĀQ raster assets, fonts and decorative vectors remain in the repository. SIBĀQ-specific names, numbers, contact details and copy are no longer rendered on the Feliz-Dia page. The AKEC and Feliz-Dia logos were added as separate assets.
+
