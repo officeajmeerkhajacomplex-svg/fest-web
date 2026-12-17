@@ -1,5 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Babylonica&family=Permanent+Marker&display=swap");
 
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @font-face {
   font-family: "Azurio Remote";
   src: url("/assets/fonts/AZURIO/AzurioTrial-Regular.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Regular.otf") format("opentype");
@@ -72,7 +78,18 @@ button { cursor: pointer; }
 .scene-layer.loop-float > img { animation: real-float var(--duration, 7s) ease-in-out infinite alternate; }
 .scene-layer.loop-wave > img { animation: real-wave var(--duration, 4.2s) ease-in-out infinite alternate; transform-origin: 50% 100%; }
 .scene-layer.loop-swim > img { animation: real-swim var(--duration, 16s) ease-in-out infinite; transform-origin: 55% 50%; }
-.scene-layer.loop-orbit > img { animation: real-spin var(--duration, 40s) linear infinite; transform-origin: 50% 50%; }
+.scene-layer.loop-orbit {
+  animation: real-orbit var(--duration, 40s) linear infinite;
+  translate:
+    calc(var(--k, 1) * (
+      var(--ux, 0px) * (cos(var(--t0, 0deg) + var(--a)) - cos(var(--t0, 0deg))) +
+      var(--vx, 0px) * (sin(var(--t0, 0deg) + var(--a)) - sin(var(--t0, 0deg)))
+    ))
+    calc(var(--k, 1) * (
+      var(--uy, 0px) * (cos(var(--t0, 0deg) + var(--a)) - cos(var(--t0, 0deg))) +
+      var(--vy, 0px) * (sin(var(--t0, 0deg) + var(--a)) - sin(var(--t0, 0deg)))
+    ));
+}
 .scene-layer.loop-twinkle > img { animation: real-twinkle var(--duration, 2.6s) ease-in-out infinite alternate; transform-origin: 50% 50%; }
 .scene-layer.loop-blink > img { animation: real-blink var(--duration, 5.4s) ease-in-out infinite; transform-origin: 50% 65%; }
 .scene-layer.loop-roam > img { animation: real-roam var(--duration, 22s) ease-in-out infinite alternate; }
@@ -89,13 +106,14 @@ button { cursor: pointer; }
 .scene-layer.loop-float > img,
 .scene-layer.loop-wave > img,
 .scene-layer.loop-swim > img,
-.scene-layer.loop-orbit > img,
 .scene-layer.loop-twinkle > img,
 .scene-layer.loop-blink > img,
 .scene-layer.loop-roam > img,
-.scene-layer.loop-shimmer::after { animation-play-state: paused; }
+.scene-layer.loop-shimmer::after,
+.scene-layer.loop-orbit { animation-play-state: paused; }
 .scene-layer.is-live > img,
-.scene-layer.is-live.loop-shimmer::after { animation-play-state: running; }
+.scene-layer.is-live.loop-shimmer::after,
+.scene-layer.is-live.loop-orbit { animation-play-state: running; }
 .scene-layer[data-reveal] { opacity: 0; translate: 0 18px; transition: opacity .8s ease, translate 1s cubic-bezier(.2,.8,.2,1); }
 .scene-layer[data-reveal].is-visible { opacity: 1; translate: 0 0; }
 
@@ -183,7 +201,8 @@ button { cursor: pointer; }
 .board-theme-accent {
   position: absolute; z-index: 65; top: 46%; left: 67%;
   color: #72f05a; font-size: clamp(22px, 3vw, 42px);
-  animation: sibaq-twinkle 2.7s ease-in-out infinite;
+  --amp: .15;
+  animation: real-twinkle 2.7s ease-in-out infinite alternate;
 }
 .board-footer-address {
   position: absolute; z-index: 70; left: 9.8%; top: 91.6%;
@@ -274,6 +293,7 @@ button { cursor: pointer; }
 @keyframes real-breathe { from { scale: 1; } to { scale: 1 calc(1 + var(--amp, .006)); } }
 @keyframes real-roam { 0% { translate: 0 0; rotate: 0deg; } 50% { translate: calc(var(--k, 1) * 25px) calc(var(--k, 1) * -16px); rotate: 8deg; } 100% { translate: calc(var(--k, 1) * -20px) calc(var(--k, 1) * 14px); rotate: -7deg; } }
 @keyframes real-spin { to { rotate: 360deg; } }
+@keyframes real-orbit { to { --a: 360deg; } }
 @keyframes real-blink { 0%, 90%, to { scale: 1; } 94% { scale: 1 .1; } }
 @keyframes real-swim { 0%, to { translate: 0; rotate: 0deg; } 25% { translate: calc(var(--k, 1) * var(--amp, 40) * -.5px) calc(var(--k, 1) * var(--amp, 40) * -.2px); rotate: -2deg; } 50% { translate: calc(var(--k, 1) * var(--amp, 40) * -1px) 0; rotate: 0deg; } 75% { translate: calc(var(--k, 1) * var(--amp, 40) * -.5px) calc(var(--k, 1) * var(--amp, 40) * .2px); rotate: 2deg; } }
 @keyframes real-shimmer { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
