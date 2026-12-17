@@ -8,37 +8,37 @@
 
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Regular.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Regular.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Regular.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Regular.otf") format("opentype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Light.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Light.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Light.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Light.otf") format("opentype");
   font-weight: 300;
   font-display: swap;
 }
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Medium.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Medium.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Medium.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Medium.otf") format("opentype");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Semibold.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Semibold.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Semibold.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Semibold.otf") format("opentype");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Bold.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Bold.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Bold.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Bold.otf") format("opentype");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Azurio Remote";
-  src: url("./fonts/AzurioTrial-AzurioTrial-Black.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Black.otf") format("opentype");
+  src: url("./fonts/AzurioTrial-Black.otf") format("opentype"), url("https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Black.otf") format("opentype");
   font-weight: 900;
   font-display: swap;
 }
