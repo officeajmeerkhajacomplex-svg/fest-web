@@ -433,7 +433,7 @@ export default function App() {
           <VectorOverlay key={group.id} id={group.id} z={group.z} />
         ))}
         <StageText />
-        <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><span>own</span></div>
+        <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><i className="word-space" /><span>own</span></div>
         <div className="board-theme-accent" aria-hidden="true">✦</div>
         <div className="board-footer-address">
           <FooterContent email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
@@ -447,7 +447,7 @@ export default function App() {
         ))}
         <div className="mobile-footer-shade" aria-hidden="true" />
         <StageText mobile />
-        <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><span>own</span></div>
+        <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><i className="word-space" /><span>own</span></div>
         <div className="mobile-footer-address">
           <FooterContent mobile email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
         </div>
