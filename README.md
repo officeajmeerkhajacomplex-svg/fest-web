@@ -23,11 +23,12 @@ npm run preview
 
 ## Publishing
 
-The GitHub Actions workflow builds the project, downloads the original public image assets and typefaces into `public/assets`, and deploys the result to GitHub Pages. The Vite base path is configured for `/fest-web/`.
+The GitHub Actions workflow downloads the original public image assets, copies the typefaces into Vite's build graph, extracts the original desktop SVG vectors from the published scene module, and deploys the result to GitHub Pages. The Vite base path is configured for `/fest-web/`.
 
 ## Current recreation work
 
 - Original desktop scene coordinates (1512 × 5376) are used for the illustrated layers.
+- Original vector paths restore the brand wordmark, theme paragraph, hanging ropes, scene gradients, underwater path and matching statistics.
 - A separate portrait artboard is used for mobile instead of simply shrinking the desktop layout.
 - The rider, rope lines, camel, clouds, underwater fish, bubbles, lily pads, grass, rocks and decorative details have motion effects.
 - The original Azurio and Baby Doll font files are downloaded during the Pages build when the source URLs are available.
