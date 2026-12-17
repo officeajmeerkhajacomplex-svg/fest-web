@@ -1,10 +1,10 @@
-name: Deploy SIBĀQ recreation to GitHub Pages
+name: Deploy Feliz-Dia AKEC to GitHub Pages
 
 on:
   push:
     branches:
       - main
-      - feat/sibaq-homepage-recreation
+      - feat/akec-feliz-dia-official-site
   workflow_dispatch:
 
 permissions:
@@ -33,9 +33,9 @@ jobs:
           enablement: true
       - name: Install dependencies
         run: npm install
-      - name: Download original SIBĀQ images and fonts
+      - name: Download and preserve original illustration library and fonts
         run: npm run assets:download
-      - name: Extract original desktop SVG vectors and motion shadow
+      - name: Keep original decorative scene vectors available
         run: npm run assets:vectors
       - name: Build website
         run: npm run build
