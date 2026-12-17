@@ -1,6 +1,6 @@
 # SIBĀQ 2026 homepage recreation
 
-Responsive React/Vite recreation of the SIBĀQ 2026 homepage, based on desktop and mobile screenshots and the public assets referenced in a Chrome DevTools HAR capture.
+A responsive React/Vite recreation of the SIBĀQ 2026 illustrated homepage, based on the original public desktop scene assets and the desktop/mobile screenshots supplied for this project.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm run assets:download
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local Vite URL printed in the terminal.
 
 For a production build:
 
@@ -21,24 +21,26 @@ npm run build
 npm run preview
 ```
 
-## What's included
+## Publishing
 
-- Seven vertically scrolling homepage scenes.
-- Responsive desktop and mobile layouts.
-- Asset manifest and a downloader for the original public image/SVG assets.
-- Floating navigation, visual music control, and newsletter form UI.
+The GitHub Actions workflow downloads the original public image assets, copies the typefaces into Vite's build graph, extracts the original desktop SVG vectors from the published scene module, and deploys the result to GitHub Pages. The Vite base path is configured for `/fest-web/`.
 
-## Asset handling
+## Current recreation work
 
-By default, images load from the original public host at `https://www.sibaq.in/assets/`. Run `npm run assets:download` to download the files listed in `public/asset-manifest.json` into `public/assets/` and switch the app to local assets through `.env.local`.
+- Original desktop scene coordinates (1512 × 5376) are used for the illustrated layers.
+- Original vector paths restore the brand wordmark, theme paragraph, hanging ropes, scene gradients, underwater path and matching statistics.
+- A separate portrait artboard is used for mobile instead of simply shrinking the desktop layout.
+- The rider, rope lines, camel, clouds, underwater fish, bubbles, lily pads, grass, rocks and decorative details have motion effects.
+- The original Azurio and Baby Doll font files are downloaded during the Pages build when the source URLs are available.
 
-The desktop HAR did not include the original theme-song audio, so the music control is informational until an authorised audio file is supplied. The captured source does not establish permission to republish the original artwork, logos, fonts, or audio. Confirm you have the necessary rights before deploying or redistributing those materials.
+## Known gaps
 
-## Current scope and limitations
+- The original mobile scene JavaScript was not part of the supplied desktop HAR. The mobile artboard is currently reconstructed from the mobile screenshot and captured responsive configuration; a mobile-mode HAR is still needed to match its exact coordinates and animations.
+- The original theme-song audio was not present in the desktop capture. Capture a mobile-mode HAR while pressing the play control to identify the track and its request.
+- The newsletter UI is present, but its private/authorised subscription endpoint is not connected.
+- Downloads, Updates, Gallery, Results and Candidate pages remain follow-up work.
+- This is an improving recreation, not yet a pixel-perfect port of the original implementation.
 
-- The current implementation is a first-pass homepage recreation, not a pixel-perfect port.
-- Original 3D scene rendering and some motion have been approximated with CSS and layered artwork.
-- The mobile-specific HAR has not yet been captured.
-- Newsletter submission is UI-only and needs an authorised endpoint.
-- Downloads, Updates, Gallery, Result, and Candidate pages are not yet implemented.
-- Original Azurio and Baby Doll font files are not bundled. See `FONT-NOTES.md`.
+## Asset rights
+
+The images, logos, fonts and any audio originate from the live SIBĀQ website. Public accessibility does not itself grant redistribution rights. Confirm you are authorised to republish those materials before using the public deployment outside your permitted scope.

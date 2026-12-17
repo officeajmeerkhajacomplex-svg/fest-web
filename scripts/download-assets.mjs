@@ -7,29 +7,44 @@ const manifestPath = path.join(projectRoot, "public", "asset-manifest.json");
 const outputDir = path.join(projectRoot, "public", "assets");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 
-await mkdir(outputDir, { recursive: true });
-
-for (const asset of manifest) {
-  const outputPath = path.join(outputDir, path.basename(asset.filename));
-  const response = await fetch(asset.source_url);
+async function download(url, outputPath, label) {
+  const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Failed to download ${asset.filename}: HTTP ${response.status}`);
+    throw new Error(`Failed to download ${label}: HTTP ${response.status}`);
   }
   const bytes = Buffer.from(await response.arrayBuffer());
+  await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, bytes);
-  console.log(`Downloaded ${asset.filename} (${bytes.length.toLocaleString()} bytes)`);
+  console.log(`Downloaded ${label} (${bytes.length.toLocaleString()} bytes)`);
 }
 
-const envPath = path.join(projectRoot, ".env.local");
-let env = "";
-try {
-  env = await readFile(envPath, "utf8");
-} catch {
-  // Create the local environment file when it does not exist.
-}
-if (!/^VITE_ASSET_BASE=/m.test(env)) {
-  env = `${env.trim()}${env.trim() ? "\n" : ""}VITE_ASSET_BASE=/assets/\n`;
-  await writeFile(envPath, env);
+await mkdir(outputDir, { recursive: true });
+
+for (const item of manifest) {
+  await download(item.source_url, path.join(outputDir, path.basename(item.filename)), item.filename);
 }
 
-console.log("\nAssets are ready. Vite will now load them from /public/assets.");
+// These font URLs are referenced by the public stylesheet on the source site.
+const fonts = [
+  ["AZURIO/AzurioTrial-Light.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Light.otf"],
+  ["AZURIO/AzurioTrial-Regular.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Regular.otf"],
+  ["AZURIO/AzurioTrial-Medium.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Medium.otf"],
+  ["AZURIO/AzurioTrial-Semibold.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Semibold.otf"],
+  ["AZURIO/AzurioTrial-Bold.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Bold.otf"],
+  ["AZURIO/AzurioTrial-Black.otf", "https://www.sibaq.in/fonts/AZURIO/AzurioTrial-Black.otf"],
+  ["BABYDOLL/BabyDoll.ttf", "https://www.sibaq.in/fonts/BABYDOLL/BabyDoll.ttf"],
+];
+
+const viteFontDir = path.join(projectRoot, "src", "fonts");
+await mkdir(viteFontDir, { recursive: true });
+for (const [relativePath, url] of fonts) {
+  const publicFontPath = path.join(outputDir, "fonts", relativePath);
+  await download(url, publicFontPath, relativePath);
+  const fontBytes = await readFile(publicFontPath);
+  await writeFile(path.join(viteFontDir, path.basename(relativePath)), fontBytes);
+}
+
+const assetBase = process.env.GITHUB_ACTIONS ? "/fest-web/assets/" : "/assets/";
+await writeFile(path.join(projectRoot, ".env.local"), `VITE_ASSET_BASE=${assetBase}\n`);
+
+console.log(`\nOriginal SIBĀQ images and fonts are ready. Asset base: ${assetBase}`);

@@ -33,6 +33,10 @@ jobs:
           enablement: true
       - name: Install dependencies
         run: npm install
+      - name: Download original SIBĀQ images and fonts
+        run: npm run assets:download
+      - name: Extract original desktop SVG vectors and motion shadow
+        run: npm run assets:vectors
       - name: Build website
         run: npm run build
       - name: Upload Pages artifact
