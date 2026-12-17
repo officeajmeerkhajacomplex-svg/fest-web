@@ -67,6 +67,7 @@ button { cursor: pointer; }
 .scene-layer > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; }
 .scene-layer.loop-drift > img { animation: sibaq-drift var(--duration, 22s) ease-in-out infinite; }
 .scene-layer.loop-sway > img { animation: sibaq-sway var(--duration, 5s) ease-in-out infinite; transform-origin: 50% 100%; }
+.scene-layer.loop-swing > img { animation: sibaq-swing 4.6s ease-in-out infinite; transform-origin: 50% 5%; }
 .scene-layer.loop-breathe > img { animation: sibaq-breathe var(--duration, 6s) ease-in-out infinite; transform-origin: 50% 85%; }
 .scene-layer.loop-float > img { animation: sibaq-float var(--duration, 7s) ease-in-out infinite; }
 .scene-layer.loop-wave > img { animation: sibaq-wave var(--duration, 4.2s) ease-in-out infinite; transform-origin: 50% 100%; }
@@ -178,7 +179,7 @@ button { cursor: pointer; }
 }
 .footer-content { position: relative; display: grid; align-items: center; width: 100%; height: 100%; }
 .desktop-footer { display: block; }
-.desktop-footer address { position: absolute; left: 0; top: 40%; width: 52%; font-style: normal; font-size: clamp(14px, 1.35vw, 21px); line-height: 1.38; color: #fff6e5; }
+.desktop-footer address { position: absolute; left: 0; top: 44%; width: 52%; font-style: normal; font-size: clamp(14px, 1.35vw, 21px); line-height: 1.38; color: #fff6e5; }
 .desktop-footer .copyright { position: absolute; left: 0; top: 77%; margin: 0; font-size: clamp(12px, 1.15vw, 18px); color: rgba(255,246,229,.9); }
 .desktop-footer .footer-social { position: absolute; left: 76%; top: 15%; display: flex; justify-content: center; gap: clamp(8px, 1vw, 15px); }
 .footer-social a {
@@ -246,6 +247,7 @@ button { cursor: pointer; }
 @keyframes sibaq-drift { 0%,100% { translate: 0 0; } 50% { translate: 10px -8px; } }
 @keyframes sibaq-sway { 0%,100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
 @keyframes sibaq-breathe { 0%,100% { scale: 1; } 50% { scale: 1.012; } }
+@keyframes sibaq-swing { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 9px; rotate: 1.4deg; } }
 @keyframes sibaq-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
 @keyframes sibaq-wave { 0%,100% { rotate: -1deg; } 50% { rotate: 1deg; } }
 @keyframes sibaq-swim { 0%,100% { translate: 0 0; rotate: -2deg; } 50% { translate: 26px -8px; rotate: 2deg; } }
