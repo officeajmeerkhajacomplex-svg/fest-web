@@ -134,7 +134,7 @@ button { cursor: pointer; }
 }
 .board-footer-address {
   position: absolute; z-index: 70; left: 9.8%; top: 91.6%;
-  width: 80.5%; height: 7.2%;
+  width: 80.5%; height: 7.8%;
 }
 .desktop-footer-shade {
   position: absolute; z-index: 48; left: 0; top: 89.8%; width: 100%; height: 10.2%;
@@ -147,10 +147,10 @@ button { cursor: pointer; }
   pointer-events: none;
 }
 .footer-content { position: relative; display: grid; align-items: center; width: 100%; height: 100%; }
-.desktop-footer { grid-template-columns: 1.1fr .9fr; grid-template-rows: auto auto auto; column-gap: 8%; }
-.footer-content address { grid-column: 1; grid-row: 1; align-self: end; font-style: normal; font-size: clamp(14px, 1.35vw, 21px); line-height: 1.38; color: #fff6e5; }
-.copyright { grid-column: 1; grid-row: 2; align-self: start; margin: 1em 0 0; font-size: clamp(12px, 1.15vw, 18px); color: rgba(255,246,229,.9); }
-.footer-social { grid-column: 2; grid-row: 1; display: flex; justify-content: center; gap: clamp(8px, 1vw, 15px); }
+.desktop-footer { display: block; }
+.desktop-footer address { position: absolute; left: 0; top: 40%; width: 52%; font-style: normal; font-size: clamp(14px, 1.35vw, 21px); line-height: 1.38; color: #fff6e5; }
+.desktop-footer .copyright { position: absolute; left: 0; top: 77%; margin: 0; font-size: clamp(12px, 1.15vw, 18px); color: rgba(255,246,229,.9); }
+.desktop-footer .footer-social { position: absolute; left: 76%; top: 15%; display: flex; justify-content: center; gap: clamp(8px, 1vw, 15px); }
 .footer-social a {
   display: grid; place-items: center; width: clamp(38px, 4vw, 60px); aspect-ratio: 1;
   border: 1px solid rgba(255,255,255,.78); border-radius: 50%;
@@ -160,7 +160,7 @@ button { cursor: pointer; }
   transition: background .2s ease, transform .2s ease;
 }
 .footer-social a:hover { transform: translateY(-4px); background: rgba(255,255,255,.35); }
-.footer-subscribe { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.desktop-footer .footer-subscribe { position: absolute; left: 76%; top: 35%; width: 247px; display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .footer-subscribe input, .footer-subscribe button {
   width: 100%; height: clamp(32px, 3vw, 42px); border: 1px solid rgba(255,255,255,.65);
   border-radius: 999px; color: white; text-align: center; background: rgba(236,249,255,.16);
@@ -169,7 +169,7 @@ button { cursor: pointer; }
 }
 .footer-subscribe input::placeholder { color: rgba(255,255,255,.78); }
 .footer-subscribe button { font-weight: 700; font-size: clamp(15px, 1.35vw, 21px); }
-.subscribe-message { grid-column: 2; grid-row: 3; margin: 5px 0 0; font: 11px/1.35 system-ui,sans-serif; color: #fff0c7; }
+.desktop-footer .subscribe-message { position: absolute; left: 76%; top: 89%; width: 247px; margin: 0; font: 11px/1.35 system-ui,sans-serif; color: #fff0c7; }
 .floating-tagline {
   position: fixed; z-index: 30; right: clamp(20px, 3vw, 45px); bottom: clamp(18px, 3vh, 40px);
   display: flex; align-items: center; gap: 3px; width: clamp(200px, 22vw, 320px); height: clamp(46px, 5vw, 70px);
@@ -277,10 +277,10 @@ button { cursor: pointer; }
   }
   .mobile-footer { position: relative; display: block; width: 100%; height: 100%; }
   .mobile-footer address { position: absolute; left: 0; top: 2%; font-size: clamp(10px, 2.7vw, 12px); line-height: 1.25; }
-  .mobile-footer .copyright { position: absolute; left: 0; top: 26%; margin: 0; font-size: clamp(9px, 2.2vw, 10px); white-space: nowrap; }
+  .mobile-footer .copyright { position: absolute; left: 0; top: 43%; margin: 0; font-size: clamp(9px, 2.2vw, 10px); white-space: nowrap; }
   .mobile-footer .footer-social { position: absolute; left: 0; top: 52%; width: 100%; justify-content: center; gap: 7px; }
   .mobile-footer .footer-social a { width: 39px; font-size: 18px; }
-  .mobile-footer .footer-subscribe { position: absolute; left: 0; top: 68%; width: 100%; gap: 5px; margin-top: 0; }
+  .mobile-footer .footer-subscribe { position: absolute; left: 0; top: 63%; width: 100%; gap: 5px; margin-top: 0; }
   .mobile-footer .footer-subscribe input,
   .mobile-footer .footer-subscribe button { height: 28px; min-height: 28px; font-size: 12px; }
   .mobile-footer .footer-subscribe button { font-size: 15px; }
