@@ -373,3 +373,371 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* ------------------------------------------------------------------
+   AKEC / FELIZ-DIA identity layer.
+   The original SIBĀQ illustration files remain in public/assets;
+   only the visible identity, copy and contact details are changed.
+------------------------------------------------------------------- */
+:root {
+  --akec-navy: #122d70;
+  --akec-blue: #087bc4;
+  --akec-cyan: #08a9ef;
+  --akec-green: #61bd42;
+  --akec-orange: #f79a16;
+  --akec-red: #e62e22;
+  --akec-cream: #fff9ee;
+  --akec-ink: #172447;
+}
+
+body { background: #071a3c; }
+.site { background: #071a3c; }
+.desktop-scene-board {
+  container-type: inline-size;
+  --k: calc(100cqw / 1512px);
+}
+.mobile-scene-board {
+  container-type: inline-size;
+  --k: calc(100cqw / 402px);
+  aspect-ratio: 402 / 4720;
+}
+
+/* Fest lockup sits over the original painted opening scene. */
+.akec-desktop-brand,
+.akec-mobile-brand {
+  position: absolute;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--akec-navy);
+  background: rgba(255, 252, 244, .92);
+  border: 1px solid rgba(255,255,255,.84);
+  border-radius: 22px;
+  box-shadow: 0 18px 42px rgba(1,22,62,.23), inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter: blur(12px);
+  padding: clamp(12px, 1.35vw, 22px);
+}
+.akec-desktop-brand {
+  top: 2.3%;
+  right: 6.4%;
+  width: 31.5%;
+}
+.feliz-dia-lockup { display: block; width: 100%; height: auto; object-fit: contain; }
+.akec-desktop-brand p,
+.akec-mobile-brand p {
+  margin: .35em 0 .15em;
+  font: 700 clamp(10px, .93vw, 15px)/1.2 var(--azurio);
+  letter-spacing: .06em;
+}
+.akec-desktop-brand strong,
+.akec-mobile-brand strong {
+  color: var(--akec-blue);
+  font: 700 clamp(13px, 1.25vw, 20px)/1.15 var(--azurio);
+  letter-spacing: .12em;
+}
+.akec-mobile-brand {
+  top: 3.4%;
+  left: 8%;
+  width: 84%;
+  border-radius: 15px;
+  padding: 10px 12px 12px;
+}
+.akec-mobile-brand p { font-size: clamp(9px, 2.6vw, 11px); }
+.akec-mobile-brand strong { font-size: clamp(12px, 3.6vw, 16px); }
+
+/* Theme statement overlays the calmer painted part of the long illustration. */
+.akec-desktop-theme,
+.akec-mobile-theme {
+  position: absolute;
+  z-index: 88;
+  text-align: center;
+  color: #fff9ed;
+  text-shadow: 0 2px 14px rgba(0, 22, 64, .34);
+}
+.akec-desktop-theme {
+  left: 10%;
+  top: 35.3%;
+  width: 80%;
+}
+.akec-eyebrow {
+  display: inline-block;
+  margin-bottom: .55em;
+  color: #ffdd9c;
+  font: 700 clamp(10px, .9vw, 14px)/1.2 system-ui, sans-serif;
+  letter-spacing: .19em;
+}
+.akec-desktop-theme h1,
+.akec-mobile-theme h1 {
+  margin: 0 0 .28em;
+  color: #fff5df;
+  font: 700 clamp(35px, 5.2vw, 78px)/.96 var(--azurio);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.akec-desktop-theme p,
+.akec-mobile-theme p {
+  max-width: 980px;
+  margin: 0 auto;
+  font: 400 clamp(17px, 1.75vw, 27px)/1.38 var(--azurio);
+  text-wrap: pretty;
+}
+.akec-mobile-theme {
+  left: 6%;
+  top: 34.1%;
+  width: 88%;
+  padding: 15px 14px 18px;
+  border-radius: 18px;
+  background: rgba(5, 34, 79, .58);
+  border: 1px solid rgba(255,255,255,.23);
+  box-shadow: 0 12px 36px rgba(2,20,54,.18);
+  backdrop-filter: blur(5px);
+}
+.akec-mobile-theme .akec-eyebrow {
+  font-size: clamp(8px, 2.25vw, 10px);
+  letter-spacing: .13em;
+  margin-bottom: .55em;
+}
+.akec-mobile-theme h1 {
+  font-size: clamp(26px, 7.3vw, 34px);
+  line-height: 1;
+  margin-bottom: .34em;
+}
+.akec-mobile-theme p {
+  font-size: clamp(12px, 3.25vw, 14px);
+  line-height: 1.28;
+}
+
+/* Institutional identity label between the painted scenes and contact panel. */
+.akec-desktop-identity,
+.akec-mobile-identity {
+  position: absolute;
+  z-index: 89;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.akec-desktop-identity {
+  left: 12%;
+  top: 83.5%;
+  width: 76%;
+}
+.akec-desktop-identity img,
+.menu-akec-emblem {
+  width: clamp(54px, 5vw, 78px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 7px rgba(0,0,0,.24));
+}
+.akec-desktop-identity span {
+  display: block;
+  margin-bottom: .3em;
+  color: #ffda93;
+  font: 700 11px/1.1 system-ui,sans-serif;
+  letter-spacing: .2em;
+}
+.akec-desktop-identity strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 30px);
+  line-height: 1.08;
+}
+.akec-desktop-identity p {
+  margin: .25em 0 0;
+  font-size: clamp(13px, 1.25vw, 18px);
+}
+.akec-mobile-identity {
+  left: 8%;
+  top: 80.1%;
+  width: 84%;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(4, 28, 60, .5);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  backdrop-filter: blur(5px);
+}
+.akec-mobile-identity img { width: 42px; height: 42px; object-fit: contain; }
+.akec-mobile-identity span {
+  display: block;
+  color: #ffdb97;
+  font: 700 8px/1.2 system-ui,sans-serif;
+  letter-spacing: .15em;
+}
+.akec-mobile-identity strong { display: block; font-size: clamp(12px,3.2vw,14px); line-height: 1.15; }
+.akec-mobile-identity p { margin: 3px 0 0; font-size: clamp(9px,2.3vw,10px); }
+
+/* AKEC-specific menu and portal call-to-action. */
+.navigation-panel { background: rgba(4, 19, 52, .96); }
+.navigation-inner { position: relative; }
+.navigation-inner .menu-akec-emblem {
+  display: block;
+  width: 70px;
+  height: 62px;
+  margin-bottom: 15px;
+}
+.navigation-kicker { color: #f4c66b; }
+.navigation-title { font-size: clamp(48px, 9vw, 86px); letter-spacing: -.055em; }
+.navigation-title span { color: #68c64c; }
+.navigation-motto {
+  margin: 0 0 21px !important;
+  color: #83d3ff !important;
+  font: 700 clamp(12px, 2vw, 17px)/1.2 system-ui,sans-serif !important;
+  letter-spacing: .2em;
+}
+.navigation-inner nav a:hover { color: #7bd65a; }
+.fest-portal-float {
+  position: fixed;
+  z-index: 29;
+  left: clamp(14px, 2.6vw, 38px);
+  bottom: clamp(17px, 3vh, 40px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 17px;
+  color: #fff;
+  background: linear-gradient(115deg, #123b8e, #087bc4 58%, #0ba5d8);
+  border: 1px solid rgba(255,255,255,.74);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0,15,48,.28), inset 0 1px 0 rgba(255,255,255,.28);
+  text-decoration: none;
+  font: 700 11px/1 system-ui,sans-serif;
+  letter-spacing: .11em;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fest-portal-float b { font-size: 18px; line-height: 1; }
+.fest-portal-float:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,15,48,.34); }
+
+/* Branded contact panel uses the details provided by AKEC. */
+.akec-desktop-footer {
+  position: absolute;
+  z-index: 90;
+  left: 9.8%;
+  top: 91.2%;
+  width: 80.5%;
+  height: 8%;
+}
+.akec-footer-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 7%;
+  width: 100%;
+  height: 100%;
+  padding: 4px 0 0;
+  color: #fff9ed;
+}
+.akec-footer-brand {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.akec-footer-brand img { width: clamp(44px, 4.3vw, 65px); height: auto; object-fit: contain; }
+.akec-footer-brand span {
+  display: block;
+  color: #ffdc9c;
+  font: 700 9px/1.2 system-ui,sans-serif;
+  letter-spacing: .17em;
+}
+.akec-footer-brand strong { display: block; margin-top: 3px; font-size: clamp(14px,1.35vw,20px); line-height: 1.1; }
+.akec-footer-brand small { display: block; margin-top: 3px; font-size: clamp(11px,1.05vw,15px); opacity: .88; }
+.akec-footer-content address {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 10px 0 0 78px;
+  font-style: normal;
+  font-size: clamp(12px,1.15vw,17px);
+  line-height: 1.35;
+}
+.akec-footer-links {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding-top: 5px;
+}
+.akec-footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font: 500 clamp(11px,1.1vw,16px)/1.25 system-ui,sans-serif;
+}
+.akec-footer-links a:hover { color: #ffd27c; text-decoration: underline; }
+.akec-copyright {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 8px 0 0;
+  font: 10px/1.3 system-ui,sans-serif;
+  color: rgba(255,255,255,.78);
+}
+
+@media (max-width: 767px) {
+  .desktop-scene-board { display: none; }
+  .mobile-scene-board {
+    display: block;
+    aspect-ratio: 402 / 4720;
+    background:
+      linear-gradient(180deg, #416fd0 0%, #416fd0 17.8%, #fa8e1b 17.8%, #ffb43d 30.8%, #0b76af 31%, #0b76af 48%, #0d625f 100%);
+  }
+  .mobile-ropes { height: 22%; }
+  .menu-orb { top: 14px; right: 13px; width: 42px; }
+  .fest-portal-float {
+    left: 12px;
+    bottom: 13px;
+    min-height: 37px;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+  .akec-mobile-brand { top: 3.3%; left: 8%; width: 84%; }
+  .akec-mobile-theme { top: 34.3%; }
+  .akec-mobile-identity { top: 80.1%; }
+  .mobile-footer-address {
+    position: absolute;
+    z-index: 95;
+    left: 7%;
+    top: 89.15%;
+    width: 86%;
+    height: 10.2%;
+  }
+  .akec-footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px 6px;
+    height: 100%;
+    background: rgba(5, 23, 49, .54);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+  }
+  .akec-footer-brand { gap: 8px; }
+  .akec-footer-brand img { width: 31px; }
+  .akec-footer-brand span { font-size: 7px; }
+  .akec-footer-brand strong { font-size: 11px; }
+  .akec-footer-brand small { font-size: 9px; }
+  .akec-footer-content address {
+    margin: 0 0 0 39px;
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  .akec-footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 8px;
+    width: 100%;
+    padding: 0;
+  }
+  .akec-footer-links a { font-size: 8px; overflow-wrap: anywhere; }
+  .akec-copyright { margin: 0; font-size: 7px; }
+}
