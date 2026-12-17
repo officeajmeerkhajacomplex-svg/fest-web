@@ -47,4 +47,4 @@ for (const [relativePath, url] of fonts) {
 const assetBase = process.env.GITHUB_ACTIONS ? "/fest-web/assets/" : "/assets/";
 await writeFile(path.join(projectRoot, ".env.local"), `VITE_ASSET_BASE=${assetBase}\n`);
 
-console.log(`\nOriginal SIBĀQ images and fonts are ready. Asset base: ${assetBase}`);
+console.log(`\nOriginal illustration assets and fonts are ready. Asset base: ${assetBase}`);
