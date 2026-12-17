@@ -362,6 +362,7 @@ export default function App() {
         {desktopLayers.map((layer, index) => (
           <PositionedImage key={layer[0]} layer={layer} artboardWidth={1512} artboardHeight={5376} index={index} />
         ))}
+        <div className="desktop-footer-shade" aria-hidden="true" />
         <StageText />
         <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><img src={asset("word-your-UB96w87g.webp")} alt="" /><span>own</span></div>
         <div className="board-theme-accent" aria-hidden="true">✦</div>
@@ -375,6 +376,7 @@ export default function App() {
         {mobileLayers.map((layer, index) => (
           <PositionedImage key={layer[0]} layer={layer} artboardWidth={390} artboardHeight={4650} index={index} mobile />
         ))}
+        <div className="mobile-footer-shade" aria-hidden="true" />
         <StageText mobile />
         <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><img src={asset("word-your-UB96w87g.webp")} alt="" /><span>own</span></div>
         <div className="mobile-footer-address">
