@@ -1,7 +1,7 @@
 {
-  "name": "sibaq-homepage-recreation",
+  "name": "feliz-dia-akec",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "assets:download": "node scripts/download-assets.mjs",
