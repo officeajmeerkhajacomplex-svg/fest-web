@@ -109,7 +109,9 @@ const MOTION = {
   "trees-far": { duration: 22, amp: 8 }, hand: { duration: 5, amp: 1.8 }, rider: { duration: 4.6, amp: 8 },
   camel: { duration: 6, amp: 0.006 }, sun: { duration: 7, amp: 0.012 }, puddle: { duration: 5, amp: 4 },
   "light-rays": { duration: 7, amp: 0.25 }, "fish-small": { duration: 14, amp: 40 }, goldfish: { duration: 18, amp: 60 },
-  lilypads: { duration: 4.2, amp: 3.2 }, moon: { duration: 40, amp: 90 }, saturn: { duration: 70, amp: 80 },
+  lilypads: { duration: 4.2, amp: 3.2 },
+  moon: { duration: 40, orbit: { u: [710.83, -223.03], v: [91.76, 292.45], t0: -102.3 } },
+  saturn: { duration: 70, orbit: { u: [710.83, -223.03], v: [91.76, 292.45], t0: -155.2 } },
   "gem-1": { duration: 22, amp: 24 }, "gem-2": { duration: 26, amp: 22 }, "hand-green": { duration: 5, amp: 3 },
   "eye-1": { duration: 5.4, amp: 0.1 }, "eye-2": { duration: 6.5, amp: 0.1 },
   "grass-1": { duration: 5, amp: 1.5 }, "grass-2": { duration: 6, amp: 1.5 }, "grass-3": { duration: 5.5, amp: 1.5 },
@@ -144,7 +146,14 @@ const MOBILE_COUNT = [
 
 function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile = false }) {
   const [id, x, y, w, h, filename, loop, matrix] = layer;
-  const motion = MOTION[id] || { duration: 6, amp: 8 };
+  let motion = MOTION[id] || { duration: 6, amp: 8 };
+  if (mobile && id === "moon") {
+    motion = { duration: 40, orbit: { u: [276.5, 0], v: [0, 245.5], t0: -80 } };
+  }
+  if (mobile && id === "saturn") {
+    motion = { duration: 9, amp: 6 };
+  }
+  const effectiveLoop = mobile && id === "saturn" ? "sway" : loop;
   let left = x;
   let top = y;
   if (matrix) {
@@ -160,12 +169,19 @@ function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile =
     zIndex: index + 1,
     "--duration": `${motion.duration}s`,
     "--amp": motion.amp,
+    ...(motion.orbit ? {
+      "--ux": motion.orbit.u[0] + "px",
+      "--uy": motion.orbit.u[1] + "px",
+      "--vx": motion.orbit.v[0] + "px",
+      "--vy": motion.orbit.v[1] + "px",
+      "--t0": motion.orbit.t0 + "deg",
+    } : {}),
     ...(matrix ? { transform: `matrix(${matrix[0]},${matrix[1]},${matrix[2]},${matrix[3]},0,0)`, transformOrigin: "0 0" } : {}),
   };
   return (
     <div
-      className={`scene-layer ${loop ? `loop-${loop}` : ""} layer-${id}`}
-      data-loop={loop || ""}
+      className={`scene-layer ${effectiveLoop ? `loop-${effectiveLoop}` : ""} layer-${id}`}
+      data-loop={effectiveLoop || ""}
       data-layer={id}
       data-reveal={loop === "reveal" ? "" : undefined}
       aria-hidden="true"
