@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./styles.css";
 
-const ASSET_BASE = import.meta.env.VITE_ASSET_BASE || "https://www.sibaq.in/assets/";
+const ASSET_BASE = import.meta.env.VITE_ASSET_BASE || (import.meta.env.BASE_URL + "assets/");
 const asset = (filename) => ASSET_BASE + filename;
 
 // The desktop coordinates below are taken from the original scene's 1512 × 5376 artboard.
@@ -263,7 +263,7 @@ function VectorOverlay({ id, z }) {
 
 function Ropes({ mobile = false }) {
   return (
-    <svg className={`swing-ropes ${mobile ? "mobile-ropes" : ""}`} viewBox={mobile ? "0 0 390 1000" : "0 0 1512 1300"} preserveAspectRatio="none" aria-hidden="true">
+    <svg className={`swing-ropes ${mobile ? "mobile-ropes" : ""}`} viewBox={mobile ? "0 0 402 1000" : "0 0 1512 1300"} preserveAspectRatio="none" aria-hidden="true">
       {mobile ? (
         <>
           <path d="M84 0 C90 135 105 255 113 370" />
