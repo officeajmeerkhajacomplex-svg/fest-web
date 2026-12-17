@@ -65,21 +65,43 @@ button { cursor: pointer; }
 .site { position: relative; width: 100%; overflow: clip; background: #092f40; }
 .scene-layer { position: absolute; display: block; overflow: visible; pointer-events: none; user-select: none; }
 .scene-layer > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: fill; pointer-events: none; user-select: none; }
-.scene-layer.loop-drift > img { animation: sibaq-drift var(--duration, 22s) ease-in-out infinite; }
-.scene-layer.loop-sway > img { animation: sibaq-sway var(--duration, 5s) ease-in-out infinite; transform-origin: 50% 100%; }
+.scene-layer.loop-drift > img { animation: real-drift var(--duration, 22s) ease-in-out infinite alternate; }
+.scene-layer.loop-sway > img { animation: real-sway var(--duration, 5s) ease-in-out infinite alternate; transform-origin: 50% 100%; }
 .scene-layer.loop-swing > img { animation: sibaq-swing 4.6s ease-in-out infinite; transform-origin: 50% 5%; }
-.scene-layer.loop-breathe > img { animation: sibaq-breathe var(--duration, 6s) ease-in-out infinite; transform-origin: 50% 85%; }
-.scene-layer.loop-float > img { animation: sibaq-float var(--duration, 7s) ease-in-out infinite; }
-.scene-layer.loop-wave > img { animation: sibaq-wave var(--duration, 4.2s) ease-in-out infinite; transform-origin: 50% 100%; }
-.scene-layer.loop-swim > img { animation: sibaq-swim var(--duration, 16s) ease-in-out infinite; transform-origin: 55% 50%; }
-.scene-layer.loop-orbit > img { animation: sibaq-orbit var(--duration, 26s) ease-in-out infinite; }
-.scene-layer.loop-twinkle > img { animation: sibaq-twinkle var(--duration, 2.6s) ease-in-out infinite; transform-origin: 50% 50%; }
-.scene-layer.loop-blink > img { animation: sibaq-blink var(--duration, 5.4s) ease-in-out infinite; transform-origin: 50% 65%; }
-.scene-layer.loop-shimmer > img { animation: sibaq-shimmer 9s ease-in-out infinite; }
-.scene-layer[data-reveal] { opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
-.scene-layer[data-reveal].is-visible { opacity: 1; transform: translateY(0) scale(1); }
+.scene-layer.loop-breathe > img { animation: real-breathe var(--duration, 6s) ease-in-out infinite alternate; transform-origin: 50% 85%; }
+.scene-layer.loop-float > img { animation: real-float var(--duration, 7s) ease-in-out infinite alternate; }
+.scene-layer.loop-wave > img { animation: real-wave var(--duration, 4.2s) ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-layer.loop-swim > img { animation: real-swim var(--duration, 16s) ease-in-out infinite; transform-origin: 55% 50%; }
+.scene-layer.loop-orbit > img { animation: real-spin var(--duration, 40s) linear infinite; transform-origin: 50% 50%; }
+.scene-layer.loop-twinkle > img { animation: real-twinkle var(--duration, 2.6s) ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.scene-layer.loop-blink > img { animation: real-blink var(--duration, 5.4s) ease-in-out infinite; transform-origin: 50% 65%; }
+.scene-layer.loop-roam > img { animation: real-roam var(--duration, 22s) ease-in-out infinite alternate; }
+.scene-layer.loop-shimmer::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.23) 45%, transparent 60%);
+  width: 250%; height: 100%; left: -90%;
+  animation: real-shimmer 9s linear infinite;
+}
+.scene-layer.loop-drift > img,
+.scene-layer.loop-sway > img,
+.scene-layer.loop-swing > img,
+.scene-layer.loop-breathe > img,
+.scene-layer.loop-float > img,
+.scene-layer.loop-wave > img,
+.scene-layer.loop-swim > img,
+.scene-layer.loop-orbit > img,
+.scene-layer.loop-twinkle > img,
+.scene-layer.loop-blink > img,
+.scene-layer.loop-roam > img,
+.scene-layer.loop-shimmer::after { animation-play-state: paused; }
+.scene-layer.is-live > img,
+.scene-layer.is-live.loop-shimmer::after { animation-play-state: running; }
+.scene-layer[data-reveal] { opacity: 0; translate: 0 18px; transition: opacity .8s ease, translate 1s cubic-bezier(.2,.8,.2,1); }
+.scene-layer[data-reveal].is-visible { opacity: 1; translate: 0 0; }
 
 .desktop-scene-board {
+  container-type: inline-size;
+  --k: calc(100cqw / 1512px);
   position: relative;
   width: 100%;
   aspect-ratio: 1512 / 5376;
@@ -244,23 +266,26 @@ button { cursor: pointer; }
 .navigation-inner nav a:hover { color: #ffc449; }
 .navigation-inner p { margin-top: 25px; color: #ffc449; font: 20px var(--marker); }
 
-@keyframes sibaq-drift { 0%,100% { translate: 0 0; } 50% { translate: 10px -8px; } }
-@keyframes sibaq-sway { 0%,100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
-@keyframes sibaq-breathe { 0%,100% { scale: 1; } 50% { scale: 1.012; } }
-@keyframes sibaq-swing { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 9px; rotate: 1.4deg; } }
-@keyframes sibaq-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
-@keyframes sibaq-wave { 0%,100% { rotate: -1deg; } 50% { rotate: 1deg; } }
-@keyframes sibaq-swim { 0%,100% { translate: 0 0; rotate: -2deg; } 50% { translate: 26px -8px; rotate: 2deg; } }
-@keyframes sibaq-orbit { 0%,100% { translate: 0 0; rotate: -7deg; } 50% { translate: -14px 12px; rotate: 8deg; } }
-@keyframes sibaq-twinkle { 0%,100% { opacity: .55; scale: .92; } 50% { opacity: 1; scale: 1.08; } }
-@keyframes sibaq-blink { 0%,91%,100% { scale: 1 1; } 94% { scale: 1 .1; } 97% { scale: 1 1; } }
-@keyframes sibaq-shimmer { 0%,100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.12) saturate(1.1); } }
+@keyframes real-float { from { translate: 0 calc(var(--k, 1) * var(--amp, 8) * -1px); } to { translate: 0 calc(var(--k, 1) * var(--amp, 8) * 1px); } }
+@keyframes real-wave { from { transform: skewX(calc(var(--amp, 3) * -1deg)) translateX(calc(var(--k, 1) * var(--amp, 3) * -2px)); } to { transform: skewX(calc(var(--amp, 3) * 1deg)) translateX(calc(var(--k, 1) * var(--amp, 3) * 2px)); } }
+@keyframes real-drift { from { translate: calc(var(--k, 1) * var(--amp, 12) * -1px) 0; } to { translate: calc(var(--k, 1) * var(--amp, 12) * 1px) 0; } }
+@keyframes real-sway { from { rotate: calc(var(--amp, 1.5) * -1deg); } to { rotate: calc(var(--amp, 1.5) * 1deg); } }
+@keyframes real-twinkle { from { opacity: 1; scale: 1; } to { scale: calc(1 + var(--amp, .25)); opacity: .55; } }
+@keyframes real-breathe { from { scale: 1; } to { scale: 1 calc(1 + var(--amp, .006)); } }
+@keyframes real-roam { 0% { translate: 0 0; rotate: 0deg; } 50% { translate: calc(var(--k, 1) * 25px) calc(var(--k, 1) * -16px); rotate: 8deg; } 100% { translate: calc(var(--k, 1) * -20px) calc(var(--k, 1) * 14px); rotate: -7deg; } }
+@keyframes real-spin { to { rotate: 360deg; } }
+@keyframes real-blink { 0%, 90%, to { scale: 1; } 94% { scale: 1 .1; } }
+@keyframes real-swim { 0%, to { translate: 0; rotate: 0deg; } 25% { translate: calc(var(--k, 1) * var(--amp, 40) * -.5px) calc(var(--k, 1) * var(--amp, 40) * -.2px); rotate: -2deg; } 50% { translate: calc(var(--k, 1) * var(--amp, 40) * -1px) 0; rotate: 0deg; } 75% { translate: calc(var(--k, 1) * var(--amp, 40) * -.5px) calc(var(--k, 1) * var(--amp, 40) * .2px); rotate: 2deg; } }
+@keyframes real-shimmer { from { transform: translateX(-90%); } to { transform: translateX(60%); } }
+@keyframes sibaq-swing { 0%,100% { translate: 0 0; rotate: -1deg; } 50% { translate: 0 calc(var(--k, 1) * 9px); rotate: 1.4deg; } }
 @keyframes rope-sway { 0%,100% { opacity: .85; } 50% { opacity: 1; } }
 @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 767px) {
   .desktop-scene-board { display: none; }
   .mobile-scene-board {
+    container-type: inline-size;
+    --k: calc(100cqw / 390px);
     position: relative;
     display: block;
     width: 100%;
