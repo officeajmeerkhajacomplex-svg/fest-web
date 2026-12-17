@@ -10,6 +10,7 @@ const DESKTOP_LAYERS = [
   ["clouds", -60, 0, 1632, 1553, "clouds-T_nHbXaT.webp", "drift"],
   ["trees-far", 61, 551, 1473, 486, "trees-far-Cc2iPGRA.webp", "drift"],
   ["hills", 0, 643, 1512, 620, "hills-HKUNKBJw.webp"],
+  ["bike-shadow", 524, 779, 464, 80, "bike-shadow.webp"],
   ["rider", 444, 291, 623, 492, "rider-yJ1F2EJV.webp", "swing"],
   ["hand", 0, 0, 605, 419, "hand-CQJYcuh_.webp", "sway"],
   ["coral-bushes", 0, 0, 1512, 301, "coral-bushes-DutwcLm_.webp", null, [-1, 0, 0, 1, 1512, 680]],
@@ -53,6 +54,31 @@ const DESKTOP_LAYERS = [
   ["grass-2", -150, 2077, 477, 601, "grass-1-CtpHmDt7.webp", "sway"],
   ["bank", -24, 2459, 383, 183, "bank-4ekYV7Ym.webp", "sway"],
   ["grass-3", 0, 0, 696, 876, "grass-1-CtpHmDt7.webp", "sway", [-0.9517, 0.307, 0.307, 0.9517, 1668.41, 3311]],
+];
+
+// Original desktop node order from the source scene bundle. These preserve its stacking order.
+const DESKTOP_LAYER_ORDER = {
+  sky: 1, clouds: 2, "trees-far": 3, hills: 4, "bike-shadow": 5, rider: 6, hand: 7,
+  "coral-bushes": 8, "star-1": 9, "star-2": 10, horizon: 12, sun: 13,
+  "intro-ground": 15, mountains: 16, "camel-grass": 18, camel: 19, river: 20,
+  "gem-1": 21, "gem-2": 22, puddle: 24, "light-rays": 25, "fish-small": 26,
+  lilypads: 27, "bubble-1": 28, "bubble-2": 29, "bubble-3": 30, goldfish: 32,
+  moon: 34, "bubble-4": 35, "word-your": 37, saturn: 38, "star-3": 39,
+  "star-4": 40, "star-5": 41, sand: 42, "footer-your": 44, "footer-logo": 45,
+  "hand-green": 47, "eye-1": 48, "eye-2": 49, "rock-1": 50, "rock-2": 52,
+  "rock-3": 54, "rock-4": 56, "grass-1": 58, "grass-2": 59, bank: 60, "grass-3": 61,
+};
+
+const DESKTOP_VECTOR_GROUPS = [
+  { id: "v12-group", z: 11 },
+  { id: "v19-group", z: 14 },
+  { id: "v22-group", z: 17 },
+  { id: "v24-group", z: 23 },
+  { id: "v39-group", z: 33 },
+  { id: "v53-group", z: 43 },
+  { id: "v83-group", z: 53 },
+  { id: "v86-group", z: 55 },
+  { id: "v89-group", z: 57 },
 ];
 
 // Mobile artboard coordinates are separate: the original site uses a compact portrait composition.
@@ -166,7 +192,7 @@ function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile =
     top: (top / artboardHeight) * 100 + "%",
     width: (w / artboardWidth) * 100 + "%",
     height: (h / artboardHeight) * 100 + "%",
-    zIndex: index + 1,
+    zIndex: mobile ? index + 1 : (DESKTOP_LAYER_ORDER[id] ?? index + 1),
     "--duration": `${motion.duration}s`,
     "--amp": motion.amp,
     ...(motion.orbit ? {
@@ -198,24 +224,27 @@ function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile =
   );
 }
 
+function VectorOverlay({ id, z }) {
+  return (
+    <img
+      className="scene-vector"
+      src={asset("vectors/" + id + ".svg")}
+      alt=""
+      aria-hidden="true"
+      draggable="false"
+      style={{ zIndex: z }}
+    />
+  );
+}
+
 function StageText({ mobile = false }) {
   const width = mobile ? 390 : 1512;
   const height = mobile ? 4650 : 5376;
-  const stats = mobile ? MOBILE_STATS : DESKTOP_STATS;
+  const stats = mobile ? MOBILE_STATS : DESKTOP_STATS.filter((item) => item.label === "Candidates");
   const counts = mobile ? MOBILE_COUNT : DESKTOP_COUNT;
   return (
     <>
-      {!mobile && (
-        <>
-          <div className="stage-heading desktop-brand-heading" style={{ left: "29.8%", top: "17.25%", width: "42%" }}>
-            <span>DARUL HUDA</span><strong>SIBĀQ</strong>
-          </div>
-          <div className="stage-heading desktop-theme-copy" style={{ left: "9.5%", top: "36.4%", width: "81%" }}>
-            <p>Darul Huda Islamic University presents SIBAQ 2026 under the theme “Make it Your Own,” inspiring young minds to reclaim their intellect, identity, and creativity in a world shaped by algorithms, trends, and artificial intelligence.</p>
-            <p>Rooted in Islamic values, the theme encourages independent choice, authentic knowledge, taqwa, empathy, and originality, drawing inspiration from Muslim artists and scholars who transformed learning into distinctive and meaningful creative expressions.</p>
-          </div>
-        </>
-      )}
+      {!mobile && null}
       {mobile && (
         <>
           <div className="stage-heading mobile-brand-heading" style={{ left: "6%", top: "17.2%", width: "88%" }}>
@@ -397,13 +426,14 @@ export default function App() {
       <Navigation open={menuOpen} setOpen={setMenuOpen} />
 
       <div className="desktop-scene-board" ref={desktopStage}>
-        <Ropes />
         {desktopLayers.map((layer, index) => (
           <PositionedImage key={layer[0]} layer={layer} artboardWidth={1512} artboardHeight={5376} index={index} />
         ))}
-        <div className="desktop-footer-shade" aria-hidden="true" />
+        {DESKTOP_VECTOR_GROUPS.map((group) => (
+          <VectorOverlay key={group.id} id={group.id} z={group.z} />
+        ))}
         <StageText />
-        <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><img src={asset("word-your-UB96w87g.webp")} alt="" /><span>own</span></div>
+        <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><span>own</span></div>
         <div className="board-theme-accent" aria-hidden="true">✦</div>
         <div className="board-footer-address">
           <FooterContent email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
@@ -417,7 +447,7 @@ export default function App() {
         ))}
         <div className="mobile-footer-shade" aria-hidden="true" />
         <StageText mobile />
-        <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><img src={asset("word-your-UB96w87g.webp")} alt="" /><span>own</span></div>
+        <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><span>own</span></div>
         <div className="mobile-footer-address">
           <FooterContent mobile email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
         </div>
