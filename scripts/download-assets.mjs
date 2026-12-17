@@ -35,8 +35,13 @@ const fonts = [
   ["BABYDOLL/BabyDoll.ttf", "https://www.sibaq.in/fonts/BABYDOLL/BabyDoll.ttf"],
 ];
 
+const viteFontDir = path.join(projectRoot, "src", "fonts");
+await mkdir(viteFontDir, { recursive: true });
 for (const [relativePath, url] of fonts) {
-  await download(url, path.join(outputDir, "fonts", relativePath), relativePath);
+  const publicFontPath = path.join(outputDir, "fonts", relativePath);
+  await download(url, publicFontPath, relativePath);
+  const fontBytes = await readFile(publicFontPath);
+  await writeFile(path.join(viteFontDir, path.basename(relativePath)), fontBytes);
 }
 
 const assetBase = process.env.GITHUB_ACTIONS ? "/fest-web/assets/" : "/assets/";
