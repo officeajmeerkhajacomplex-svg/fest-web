@@ -81,54 +81,78 @@ const DESKTOP_VECTOR_GROUPS = [
   { id: "v89-group", z: 57 },
 ];
 
-// Mobile artboard coordinates are separate: the original site uses a compact portrait composition.
 const MOBILE_LAYERS = [
-  ["sky", 0, 0, 390, 1050, "sky-ZED8Sk8b.webp"],
-  ["cloud-a", -30, 0, 260, 180, "cloud-full-a-B6StOGPp.webp", "drift"],
-  ["cloud-b", 230, 30, 190, 90, "cloud-full-d-GpOiwpAG.webp", "drift"],
-  ["hand", -14, 0, 175, 205, "hand-CQJYcuh_.webp", "sway"],
-  ["rider", 70, 330, 250, 230, "rider-yJ1F2EJV.webp", "swing"],
-  ["hills", 0, 485, 390, 235, "hills-HKUNKBJw.webp"],
-  ["coral", 0, 565, 390, 120, "coral-bushes-DutwcLm_.webp"],
-  ["sun", 85, 790, 220, 220, "sun-_Fh0ohgK.webp", "breathe"],
-  ["horizon", 0, 760, 390, 250, "horizon-BGSbb4ig.webp"],
-  ["mountains", 0, 955, 390, 175, "mountains-B8xGV3cT.webp"],
-  ["intro-ground", 0, 1035, 390, 500, "intro-ground-CJhezMZS.webp"],
-  ["camel", -48, 770, 486, 690, "camel-body-jRT5zr_b.webp", "breathe"],
-  ["camel-grass", -10, 1330, 410, 110, "camel-grass-BMn6LvvU.webp", "wave"],
-  ["word-your", 122, 18, 155, 146, "word-your-UB96w87g.webp", "sway"],
-  ["hand-green", -10, 1210, 100, 180, "hand-green-B-ZVE9qH.webp", "sway"],
-  ["eye-1", 245, 1305, 52, 30, "eye-body-_b8uR8JW.webp", "blink"],
-  ["puddle", 265, 1200, 130, 45, "puddle-CT3uQdFf.webp", "float"],
-  ["river", 0, 1535, 390, 3100, "river-BcFcV8e4.webp", "shimmer"],
-  ["bank", -25, 1540, 160, 95, "bank-4ekYV7Ym.webp", "sway"],
-  ["grass-1", 325, 1560, 120, 190, "grass-1-CtpHmDt7.webp", "sway"],
-  ["rock-4", 165, 1570, 245, 205, "rock-4-CRtpbJ1Q.webp", "reveal"],
-  ["rock-1", -24, 1780, 220, 220, "rock-1-BxFhrBNl.webp", "reveal"],
-  ["rock-2", 190, 1930, 235, 205, "rock-2-Cmh_L0vf.webp", "reveal"],
-  ["rock-3", -28, 2075, 250, 205, "rock-2-Cmh_L0vf.webp", "reveal"],
-  ["light-rays", 0, 2240, 390, 1400, "light-rays-CBomL6ze.webp", "twinkle"],
-  ["fish-small", -14, 2550, 165, 145, "fish-small-DWPcevhz.webp", "swim"],
-  ["goldfish", 65, 3580, 280, 330, "goldfish-BLsIpqgP.webp", "swim"],
-  ["moon", 195, 2750, 92, 92, "moon-BxSHmMhP.webp", "orbit"],
-  ["saturn", 295, 2750, 82, 46, "saturn-D_XBcTcu.webp", "orbit"],
-  ["gem-1", 110, 2895, 70, 72, "gem-1-BuiPWWdR.webp", "roam"],
-  ["gem-2", 285, 3420, 65, 68, "gem-1-BuiPWWdR.webp", "roam"],
-  ["bubble-4", 35, 2790, 315, 315, "bubble-4-B9_Q3PRD.webp", "float"],
-  ["bubble-1", 170, 3050, 220, 220, "bubble-1-CQYI0fIG.webp", "float"],
-  ["bubble-3", 30, 3270, 165, 165, "bubble-3-DysyKqYL.webp", "float"],
-  ["lilypads", -20, 3660, 430, 260, "lilypads-BmmKS666.webp", "wave"],
-  ["sand", -8, 3885, 410, 150, "sand-DWEr0zjL.webp"],
-  ["footer-your", 30, 4130, 98, 82, "word-your-UB96w87g.webp", "sway"],
-  ["footer-logo", 135, 4130, 220, 120, "footer-logo-DEGXzK5L.webp"],
+  ["sky", -114, 0, 632, 842, "sky-ZED8Sk8b.webp"],
+  ["clouds", -28, 0, 457, 434, "clouds-T_nHbXaT.webp", "drift"],
+  ["river", -446, 1302, 1290, 3180, "river-2-DBJtnOXW.webp", "shimmer"],
+  ["gem-1", 87, 3893, 74, 75, "gem-1-BuiPWWdR.webp", "roam"],
+  ["gem-2", 302.227, 2637.13, 57, 59, "gem-1-BuiPWWdR.webp", "roam", [0.831, 0.5563, -0.5563, 0.831, 1518.0473, 277.5587]],
+  ["hills", 3, 678, 400, 164, "hills-HKUNKBJw.webp"],
+  ["coral", 0, 0, 456, 91, "coral-bushes-DutwcLm_.webp", null, [-1, 0, 0, 1, 438, 751]],
+  ["rider", 67, 527, 271, 214, "rider-yJ1F2EJV.webp", "swing"],
+  ["hand", 0, 0, 243, 168, "hand-CQJYcuh_.webp", "sway"],
+  ["star-1", 272, 109, 113, 100, "star-1-Cxn6Led9.webp", "twinkle"],
+  ["star-2", 17, 515, 78, 68, "star-1-Cxn6Led9.webp", "twinkle"],
+  ["horizon", -66, 817, 534, 231, "horizon-m-B7yNzSw1.webp"],
+  ["sun", 85, 859, 230, 230, "sun-m-D3GNaFp6.webp", "breathe"],
+  ["intro-ground", -166, 1030, 748, 474, "intro-ground-m-D7JJNGsq.webp"],
+  ["mountains", 0, 968, 402, 96.2, "mountains-B8xGV3cT.webp"],
+  ["camel-grass", -8, 1031.6, 417, 50.9, "camel-grass-BMn6LvvU.webp", "wave"],
+  ["camel", -41, 568, 485, 641, "camel-body-m-CADWuEZI.webp", "breathe"],
+  ["puddle", 335, 1115.03, 183.1, 32.5612, "puddle-CT3uQdFf.webp", "float", [0.9998, -0.022, 0.022, 0.9998, -24.4479, 7.6393]],
+  ["puddle-2", -120, 1422.03, 183.1, 32.5612, "puddle-CT3uQdFf.webp", "float", [0.9998, -0.022, 0.022, 0.9998, -31.3115, -2.2957]],
+  ["light-rays", -544, 2338, 948, 1262, "light-rays-CBomL6ze.webp", "twinkle"],
+  ["goldfish", 32, 3483, 334, 394, "goldfish-m-AJhUc1hc.webp", "swim"],
+  ["fish-small", 25, 2482, 233, 196, "fish-small-DWPcevhz.webp", "swim"],
+  ["bubble-1", 1, 2695, 398, 398, "bubble-1-2-DNpzLqRZ.webp", "float"],
+  ["bubble-2", 135, 2978, 257, 257, "bubble-1-2-DNpzLqRZ.webp", "float"],
+  ["bubble-3", 42, 3160, 200, 200, "bubble-1-2-DNpzLqRZ.webp", "float"],
+  ["bubble-4", 199, 3273, 147, 147, "bubble-1-2-DNpzLqRZ.webp", "float"],
+  ["saturn", 315, 2308, 176, 98, "saturn-D_XBcTcu.webp", "orbit"],
+  ["saturn-2", 0, 0, 79, 44, "saturn-D_XBcTcu.webp", "orbit", [-1, 0, 0, 1, 126, 3398]],
+  ["lilypads", -1, 4030, 410, 125, "lilypads-BmmKS666.webp", "wave"],
+  ["moon", 186, 3766, 119, 119, "moon-BxSHmMhP.webp", "orbit"],
+  ["footer-block", 87, 4204, 244, 152, "footer-block-DGRQr9yv.webp"],
+  ["lily-leaf-1", 236, 1672, 321, 214, "lily-leaf-1-Nwj-lhVX.webp", "sway"],
+  ["hand-green", 33.0781, 1066, 75.7894, 125.817, "hand-green-B-ZVE9qH.webp", "sway", [0.7218, 0.6921, -0.6921, 0.7218, 746.984, 273.6689]],
+  ["hand-green-2", 332, 1412.77, 75.7894, 125.817, "hand-green-B-ZVE9qH.webp", "sway", [0.7425, -0.6699, 0.6699, 0.7425, -860.8861, 586.2316]],
+  ["eye-1", 263.402, 1118, 69.2854, 36.7163, "eye-body-_b8uR8JW.webp", "blink", [0.931, 0.365, -0.365, 0.931, 426.259, -19.0058]],
+  ["eye-2", 217.3, 1496.22, 62.8416, 33.3016, "eye-body-_b8uR8JW.webp", "blink", [-0.9436, -0.331, 0.331, -0.9436, -72.8595, 2980.033]],
+  ["eye-3", 356.07, 2214.89, 95.0527, 50.3712, "eye-body-_b8uR8JW.webp", "blink", [-0.7125, 0.7016, -0.7016, -0.7125, 2163.8428, 3543.2277]],
+  ["rock-2", 18, 1974, 286, 264, "rock-2-Cmh_L0vf.webp", "reveal"],
+  ["grass-1", -54, 1353, 184, 233, "grass-1-m-Culefpg9.webp", "sway"],
+  ["bank", -36, 1478, 207, 98, "bank-4ekYV7Ym.webp", "sway"],
+  ["rock-1", 18, 1704, 206, 204, "rock-1-BxFhrBNl.webp", "reveal"],
+  ["rock-3", 153, 1852, 246, 203, "rock-3-Cw3H2M3g.webp", "reveal"],
+  ["rock-4", 162, 1544, 240, 196, "rock-4-CRtpbJ1Q.webp", "reveal"],
+  ["grass-1-2", 295, 1514.78, 184, 233, "grass-1-m-Culefpg9.webp", "sway", [0.9419, -0.3358, 0.3358, 0.9419, -491.5104, 187.0056]],
+  ["lily-leaf-2", -161, 2206, 321, 214, "lily-leaf-1-Nwj-lhVX.webp", "sway"],
 ];
 
-const DESKTOP_STATS = [
-  { value: "40+", label: "Institutions", x: 795.5, y: 2645.1, size: 104, rock: "rock-4", width: 330 },
-  { value: "20+", label: "States", x: 1302.2, y: 2560.9, size: 81, rock: "rock-4", width: 230 },
-  { value: "5k+", label: "Candidates", x: 310.4, y: 3048, size: 120, rock: "rock-1", width: 330 },
-  { value: "520+", label: "Programs", x: 1167.9, y: 3036, size: 96, rock: "rock-2", width: 360 },
-];
+function AKECStageText({ mobile = false }) {
+  return (
+    <>
+      <div className={mobile ? "akec-mobile-brand" : "akec-desktop-brand"}>
+        <img className="feliz-dia-lockup" src={asset("akec-brand/feliz-dia-lockup.webp")} alt="Feliz-Dia — Intra Campus Fest 2K26" />
+        <p>AJMEER KHAJA EDUCATIONAL COMPLEX</p>
+        <strong>PROPAGATING POTENTIALS</strong>
+      </div>
+      <div className={mobile ? "akec-mobile-theme" : "akec-desktop-theme"}>
+        <span className="akec-eyebrow">A CELEBRATION OF TALENT, CREATIVITY & COMMUNITY</span>
+        <h1>Propagating Potentials</h1>
+        <p>Feliz-Dia brings the Ajmeer Khaja Educational Complex community together to discover talents, share ideas, celebrate creativity and turn potential into possibility.</p>
+      </div>
+      <div className={mobile ? "akec-mobile-identity" : "akec-desktop-identity"}>
+        <img src={asset("akec-brand/akec-emblem-white.webp")} alt="Ajmeer Khaja Educational Complex emblem" />
+        <div>
+          <span>HOSTED BY</span>
+          <strong>Ajmeer Khaja Educational Complex</strong>
+          <p>Ajmeer Nagar · Pallur · Desamangalam · Thrissur</p>
+        </div>
+      </div>
+    </>
+  );
+}
 
 const MOTION = {
   clouds: { duration: 20, amp: 16 }, "cloud-a": { duration: 20, amp: 14 }, "cloud-b": { duration: 24, amp: 12 },
@@ -147,6 +171,10 @@ const MOTION = {
   "bubble-3": { duration: 8.5, amp: 8 }, "bubble-4": { duration: 9.5, amp: 8 },
   "rock-1": { duration: 6, amp: 0.01 }, "rock-2": { duration: 6, amp: 0.01 },
   "rock-3": { duration: 6, amp: 0.01 }, "rock-4": { duration: 6, amp: 0.01 },
+  coral: { duration: 5.5, amp: 1.5 }, "lily-leaf-1": { duration: 7, amp: 1.2 },
+  "lily-leaf-2": { duration: 8, amp: 1.2 }, "hand-green-2": { duration: 5.5, amp: 2 },
+  "eye-3": { duration: 5.8, amp: 0.1 }, "grass-1-2": { duration: 5.5, amp: 1.5 },
+  "saturn-2": { duration: 8, amp: 1.5 },
 };
 
 const MOBILE_STATS = [
@@ -173,13 +201,9 @@ const MOBILE_COUNT = [
 function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile = false }) {
   const [id, x, y, w, h, filename, loop, matrix] = layer;
   let motion = MOTION[id] || { duration: 6, amp: 8 };
-  if (mobile && id === "moon") {
-    motion = { duration: 40, orbit: { u: [276.5, 0], v: [0, 245.5], t0: -80 } };
-  }
-  if (mobile && id === "saturn") {
-    motion = { duration: 9, amp: 6 };
-  }
-  const effectiveLoop = mobile && id === "saturn" ? "sway" : loop;
+  if (mobile && id === "moon") motion = { duration: 40, amp: 5 };
+  if (mobile && (id === "saturn" || id === "saturn-2")) motion = { duration: 9, amp: 1.2 };
+  const effectiveLoop = mobile && (id === "saturn" || id === "saturn-2") ? "sway" : loop;
   let left = x;
   let top = y;
   if (matrix) {
@@ -237,60 +261,6 @@ function VectorOverlay({ id, z }) {
   );
 }
 
-function StageText({ mobile = false }) {
-  const width = mobile ? 390 : 1512;
-  const height = mobile ? 4650 : 5376;
-  const stats = mobile ? MOBILE_STATS : DESKTOP_STATS.filter((item) => item.label === "Candidates");
-  const counts = mobile ? MOBILE_COUNT : DESKTOP_COUNT;
-  return (
-    <>
-      {!mobile && null}
-      {mobile && (
-        <>
-          <div className="stage-heading mobile-brand-heading" style={{ left: "6%", top: "17.2%", width: "88%" }}>
-            <span>DARUL HUDA</span><strong>SIBĀQ</strong>
-          </div>
-          <div className="stage-heading mobile-theme-copy" style={{ left: "8%", top: "30.3%", width: "84%" }}>
-            <p>Darul Huda Islamic University presents SIBAQ 2026 under the theme “Make it Your Own,” inspiring young minds to reclaim their intellect, identity, and creativity in a world shaped by algorithms, trends, and artificial intelligence.</p>
-            <p>Rooted in Islamic values, the theme encourages independent choice, authentic knowledge, taqwa, empathy, and originality, inspiring from Muslim artists and scholars who transformed learning into distinctive and meaningful creative expressions.</p>
-          </div>
-        </>
-      )}
-      <div className="stage-stats">
-        {stats.map((item, index) => (
-          <div
-            className={`stage-stat stat-${index + 1}`}
-            key={item.label}
-            style={{
-              left: (item.x / width) * 100 + "%",
-              top: (item.y / height) * 100 + "%",
-              fontSize: `clamp(${mobile ? 32 : 48}px, ${(item.size / width) * 100}vw, ${item.size}px)`,
-            }}
-          >
-            <strong>{item.value}</strong><span>{item.label}</span>
-          </div>
-        ))}
-      </div>
-      <div className="stage-countdown">
-        {counts.map((item) => (
-          <div
-            className={`stage-count count-${item.unit.toLowerCase()}`}
-            key={item.unit}
-            style={{
-              left: (item.x / width) * 100 + "%",
-              top: (item.y / height) * 100 + "%",
-              width: (item.width / width) * 100 + "%",
-              fontSize: `clamp(${mobile ? 32 : 50}px, ${(item.size / width) * 100}vw, ${item.size}px)`,
-            }}
-          >
-            <strong>{item.value}</strong><span>{item.unit}</span>
-          </div>
-        ))}
-      </div>
-    </>
-  );
-}
-
 function Ropes({ mobile = false }) {
   return (
     <svg className={`swing-ropes ${mobile ? "mobile-ropes" : ""}`} viewBox={mobile ? "0 0 390 1000" : "0 0 1512 1300"} preserveAspectRatio="none" aria-hidden="true">
@@ -313,74 +283,69 @@ function Ropes({ mobile = false }) {
   );
 }
 
-function FixedControls({ onMusic, menuOpen, setMenuOpen, musicMessage }) {
+function FixedControls({ menuOpen, setMenuOpen }) {
   return (
     <>
       <button className="menu-orb" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
         <img src={asset("menu-orb-Dy6IwZ5C.webp")} alt="" />
       </button>
-      <button className="music-control" type="button" onClick={onMusic} aria-label="Theme song">
-        <img src={asset("play-button-CmNZ_6qT.svg")} alt="" />
-      </button>
-      <div className="floating-tagline" aria-hidden="true">
-        <span>MAKE IT</span><img src={asset("word-your-UB96w87g.webp")} alt="" /><span>own</span>
-        <img className="tagline-pencil" src={asset("pencil-CGVT4ynv.webp")} alt="" />
-      </div>
-      {musicMessage && <div className="music-message" role="status">{musicMessage}</div>}
+      <a className="fest-portal-float" href="https://feliz-dia-fest.vercel.app/" target="_blank" rel="noreferrer">
+        <span>OPEN FEST PORTAL</span><b>↗</b>
+      </a>
     </>
   );
 }
 
 function Navigation({ open, setOpen }) {
-  const nav = [
-    ["Home", "#home"], ["Theme", "#theme"], ["Statistics", "#statistics"],
-    ["Countdown", "#countdown"], ["Gallery", "#gallery"], ["Contact", "#contact"],
-    ["Downloads", "https://www.sibaq.in/downloads"], ["Updates", "https://www.sibaq.in/updates"],
-    ["Results", "https://www.sibaq.in/result/soon"],
-  ];
   if (!open) return null;
+  const links = [
+    ["Home", "#home"], ["About the Fest", "#about"], ["Theme", "#theme"],
+    ["Contact", "#contact"], ["AKEC Official Website", "https://akec.vercel.app/"],
+    ["Feliz-Dia Fest Portal", "https://feliz-dia-fest.vercel.app/"],
+  ];
   return (
-    <div className="navigation-panel" role="dialog" aria-modal="true" aria-label="SIBĀQ navigation">
+    <div className="navigation-panel" role="dialog" aria-modal="true" aria-label="Feliz-Dia navigation">
       <button className="navigation-close" onClick={() => setOpen(false)} aria-label="Close menu">×</button>
       <div className="navigation-inner">
-        <div className="navigation-kicker">DARUL HUDA ISLAMIC UNIVERSITY</div>
-        <div className="navigation-title">SIBĀQ <span>’26</span></div>
-        <nav>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<span>↗</span></a>)}</nav>
-        <p>MAKE IT YOUR OWN</p>
+        <img className="menu-akec-emblem" src={asset("akec-brand/akec-emblem-white.webp")} alt="" />
+        <div className="navigation-kicker">AJMEER KHAJA EDUCATIONAL COMPLEX PRESENTS</div>
+        <div className="navigation-title">FELIZ-DIA <span>2K26</span></div>
+        <p className="navigation-motto">PROPAGATING POTENTIALS</p>
+        <nav>{links.map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}<span>↗</span></a>)}</nav>
       </div>
     </div>
   );
 }
 
-function FooterContent({ mobile = false, email, setEmail, onSubscribe, message }) {
+function FooterContent() {
   return (
-    <div className={`footer-content ${mobile ? "mobile-footer" : "desktop-footer"}`}>
-      <address>
-        Darul Huda Islamic University, Hidaya Nagar,<br />
-        Chemmad, Tirurangadi PO, Malappuram Dist.<br />
-        Pin: 676306, Kerala, India.
-      </address>
-      <p className="copyright">© All rights reserved | Sibaq Committee 2026</p>
-      <div className="footer-social">
-        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
-        <a href="tel:+914942464000" aria-label="Phone">⌕</a>
-        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+    <div className="akec-footer-content">
+      <div className="akec-footer-brand">
+        <img src={asset("akec-brand/akec-emblem-white.webp")} alt="" />
+        <div>
+          <span>HOST INSTITUTION</span>
+          <strong>Ajmeer Khaja Educational Complex</strong>
+          <small>Feliz-Dia · Intra Campus Fest 2K26</small>
+        </div>
       </div>
-      <form className="footer-subscribe" onSubmit={onSubscribe}>
-        <input type="email" required placeholder="Enter your email" aria-label="Enter your email" value={email} onChange={(event) => setEmail(event.target.value)} />
-        <button type="submit">Subscribe</button>
-      </form>
-      {message && <p className="subscribe-message" role="status">{message}</p>}
+      <address>
+        Ajmeer Nagar, Pallur,<br />
+        Desamangalam, Thrissur 679532, Kerala, India.
+      </address>
+      <div className="akec-footer-links">
+        <a href="tel:+919605977090">+91 96059 77090</a>
+        <a href="mailto:office.ajmeerkhajacomplex@gmail.com">office.ajmeerkhajacomplex@gmail.com</a>
+        <a href="https://akec.vercel.app/" target="_blank" rel="noreferrer">AKEC Official Website ↗</a>
+        <a href="https://feliz-dia-fest.vercel.app/" target="_blank" rel="noreferrer">Feliz-Dia Fest Portal ↗</a>
+        <a href="https://www.youtube.com/results?search_query=Khaja+Hazrath+Ajmeer+Khaja" target="_blank" rel="noreferrer">Khaja Hazrath on YouTube ↗</a>
+      </div>
+      <p className="akec-copyright">© Ajmeer Khaja Educational Complex · Feliz-Dia 2K26</p>
     </div>
   );
 }
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [subscribeMessage, setSubscribeMessage] = useState("");
-  const [musicMessage, setMusicMessage] = useState("");
   const desktopStage = useRef(null);
   const mobileStage = useRef(null);
 
@@ -409,47 +374,34 @@ export default function App() {
     return () => window.removeEventListener("keydown", esc);
   }, []);
 
-  const desktopLayers = useMemo(() => DESKTOP_LAYERS, []);
+  const desktopLayers = useMemo(() => DESKTOP_LAYERS.filter((layer) => !["word-your", "footer-your"].includes(layer[0])), []);
   const mobileLayers = useMemo(() => MOBILE_LAYERS, []);
-
-  const onMusic = () => {
-    setMusicMessage("The original theme audio was not included in the desktop capture. Send a mobile-mode HAR (with the play control pressed) and I'll wire in the original track.");
-  };
-  const onSubscribe = (event) => {
-    event.preventDefault();
-    setSubscribeMessage("The original newsletter endpoint was not included in the public asset capture. The design is ready; the authorised subscription endpoint still needs connecting.");
-  };
 
   return (
     <main className="site" id="home">
-      <FixedControls onMusic={onMusic} menuOpen={menuOpen} setMenuOpen={setMenuOpen} musicMessage={musicMessage} />
+      <FixedControls menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <Navigation open={menuOpen} setOpen={setMenuOpen} />
 
       <div className="desktop-scene-board" ref={desktopStage}>
         {desktopLayers.map((layer, index) => (
           <PositionedImage key={layer[0]} layer={layer} artboardWidth={1512} artboardHeight={5376} index={index} />
         ))}
-        {DESKTOP_VECTOR_GROUPS.map((group) => (
-          <VectorOverlay key={group.id} id={group.id} z={group.z} />
-        ))}
-        <StageText />
-        <div className="board-hero-word" aria-hidden="true"><span>MAKE IT</span><i className="word-space" /><span>own</span></div>
-        <div className="board-theme-accent" aria-hidden="true">✦</div>
-        <div className="board-footer-address">
-          <FooterContent email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
+        <div className="desktop-footer-shade" aria-hidden="true" />
+        <AKECStageText />
+        <div className="akec-desktop-footer">
+          <FooterContent />
         </div>
       </div>
 
       <div className="mobile-scene-board" ref={mobileStage}>
         <Ropes mobile />
         {mobileLayers.map((layer, index) => (
-          <PositionedImage key={layer[0]} layer={layer} artboardWidth={390} artboardHeight={4650} index={index} mobile />
+          <PositionedImage key={layer[0]} layer={layer} artboardWidth={402} artboardHeight={4720} index={index} mobile />
         ))}
         <div className="mobile-footer-shade" aria-hidden="true" />
-        <StageText mobile />
-        <div className="mobile-hero-word" aria-hidden="true"><span>MAKE IT</span><i className="word-space" /><span>own</span></div>
+        <AKECStageText mobile />
         <div className="mobile-footer-address">
-          <FooterContent mobile email={email} setEmail={setEmail} onSubscribe={onSubscribe} message={subscribeMessage} />
+          <FooterContent />
         </div>
       </div>
     </main>
