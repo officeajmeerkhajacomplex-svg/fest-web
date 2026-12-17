@@ -7,7 +7,8 @@
     "assets:download": "node scripts/download-assets.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "assets:vectors": "node scripts/extract-original-vectors.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
