@@ -21,7 +21,6 @@ const DESKTOP_LAYERS = [
   ["mountains", 0, 1225, 1512, 362, "mountains-B8xGV3cT.webp"],
   ["camel-grass", -22, 1492, 1557, 190, "camel-grass-BMn6LvvU.webp", "wave"],
   ["camel", -150, -245, 1812, 2396, "camel-body-jRT5zr_b.webp", "breathe"],
-  ["camel-jaw", 510, 1420, 500, 390, "camel-jaw-BcnATj9w.webp", "breathe"],
   ["river", 0, 2222, 1513, 3730, "river-BcFcV8e4.webp", "shimmer"],
   ["gem-1", 129, 4068, 150, 153, "gem-1-BuiPWWdR.webp", "roam"],
   ["gem-2", 909, 4568, 142, 145, "gem-1-BuiPWWdR.webp", "roam"],
@@ -70,7 +69,6 @@ const MOBILE_LAYERS = [
   ["mountains", 0, 955, 390, 175, "mountains-B8xGV3cT.webp"],
   ["intro-ground", 0, 1035, 390, 500, "intro-ground-CJhezMZS.webp"],
   ["camel", -48, 770, 486, 690, "camel-body-jRT5zr_b.webp", "breathe"],
-  ["camel-jaw", 125, 1035, 185, 170, "camel-jaw-BcnATj9w.webp", "breathe"],
   ["camel-grass", -10, 1330, 410, 110, "camel-grass-BMn6LvvU.webp", "wave"],
   ["word-your", 122, 18, 155, 146, "word-your-UB96w87g.webp", "sway"],
   ["hand-green", -10, 1210, 100, 180, "hand-green-B-ZVE9qH.webp", "sway"],
@@ -145,18 +143,22 @@ function PositionedImage({ layer, artboardWidth, artboardHeight, index, mobile =
     ...(matrix ? { transform: `matrix(${matrix[0]},${matrix[1]},${matrix[2]},${matrix[3]},0,0)`, transformOrigin: "0 0" } : {}),
   };
   return (
-    <img
+    <div
       className={`scene-layer ${loop ? `loop-${loop}` : ""} layer-${id}`}
       data-loop={loop || ""}
       data-layer={id}
-      src={asset(filename)}
-      alt=""
+      data-reveal={loop === "reveal" ? "" : undefined}
       aria-hidden="true"
-      loading={index < 12 ? "eager" : "lazy"}
-      decoding="async"
-      draggable="false"
       style={style}
-    />
+    >
+      <img
+        src={asset(filename)}
+        alt=""
+        loading={index < 12 ? "eager" : "lazy"}
+        decoding="async"
+        draggable="false"
+      />
+    </div>
   );
 }
 
